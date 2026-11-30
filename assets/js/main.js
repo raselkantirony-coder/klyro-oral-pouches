@@ -70,3 +70,7 @@ tl.fromTo('.flip-in',{rotationY:0},{rotationY:180,ease:'power2.inOut',duration:1
 document.querySelectorAll('.feat .card,.steps .card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();gsap.to(c,{rotationY:((e.clientX-r.left)/r.width-.5)*10,rotationX:-((e.clientY-r.top)/r.height-.5)*10,transformPerspective:700,duration:.4})});c.addEventListener('pointerleave',function(){gsap.to(c,{rotationX:0,rotationY:0,duration:.6})})});
 gsap.from('.cta .box',{scale:.92,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.cta',start:'top 85%'}});
 })();
+
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap)return;
+var s=gsap.utils.toArray('.rot span');if(s.length<2)return;gsap.set(s,{opacity:0,yPercent:100});gsap.set(s[0],{opacity:1,yPercent:0});
+var i=0;setInterval(function(){var a=s[i],b=s[i=(i+1)%s.length];gsap.to(a,{yPercent:-100,opacity:0,duration:.6,ease:'power3.in'});gsap.fromTo(b,{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:.7,delay:.3,ease:'power3.out'})},2200)})();
